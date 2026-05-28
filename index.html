@@ -1,0 +1,2653 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WINDROSE — Женское мотосообщество</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050505;
+    --surface: #0F0F0F;
+    --surface2: #181818;
+    --border: #1E1E1E;
+    --accent: #2EC4B6;
+    --accent-light: #4DD9CC;
+    --accent-dim: rgba(46,196,182,.12);
+    --cream: #E8E8E8;
+    --text: #BEBEBE;
+    --muted: #555555;
+    --white: #FFFFFF;
+    --header-h: 72px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  h1, h2, h3, h4 {
+    font-family: 'Inter', sans-serif;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -.02em;
+  }
+  h1 { font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 800; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; }
+  h3 { font-size: clamp(1.2rem, 2.5vw, 1.6rem); font-weight: 700; }
+  h4 { font-size: 1rem; font-weight: 600; letter-spacing: -.01em; }
+  p { color: var(--text); line-height: 1.75; }
+  a { color: var(--accent); text-decoration: none; transition: color .2s; }
+  a:hover { color: var(--accent-light); }
+
+  /* ─── HEADER ─── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: var(--header-h);
+    background: rgba(14,14,14,0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center;
+    padding: 0 clamp(20px, 5vw, 60px);
+    z-index: 1000;
+    transition: background .3s;
+  }
+
+  .header-inner {
+    width: 100%; max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    cursor: pointer; flex-shrink: 0;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    position: relative;
+  }
+  .logo-icon svg { width: 36px; height: 36px; }
+  .logo-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem; font-weight: 800;
+    color: var(--white); letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+
+  nav {
+    display: flex; align-items: center; gap: 8px;
+  }
+  nav a {
+    font-size: .8rem; font-weight: 500;
+    color: var(--muted); letter-spacing: .08em;
+    text-transform: uppercase; padding: 6px 10px;
+    border-radius: 4px;
+    transition: color .2s, background .2s;
+  }
+  nav a:hover, nav a.active {
+    color: var(--white);
+    background: var(--surface2);
+  }
+
+  .header-cta {
+    flex-shrink: 0;
+    background: var(--accent);
+    color: var(--bg) !important;
+    font-size: .8rem; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase;
+    padding: 10px 20px; border-radius: 4px;
+    transition: background .2s, transform .15s !important;
+  }
+  .header-cta:hover {
+    background: var(--accent-light) !important;
+    transform: translateY(-1px);
+    color: var(--bg) !important;
+  }
+
+  /* burger */
+  .burger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 8px; border: none; background: none;
+  }
+  .burger span {
+    display: block; width: 22px; height: 2px;
+    background: var(--white); border-radius: 2px;
+    transition: transform .3s, opacity .3s;
+  }
+  .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger.open span:nth-child(2) { opacity: 0; }
+  .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none; position: fixed;
+    top: var(--header-h); left: 0; right: 0;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 20px; z-index: 999;
+    flex-direction: column; gap: 4px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: var(--text); font-size: .9rem; font-weight: 500;
+    padding: 12px 16px; border-radius: 6px;
+    transition: background .2s, color .2s;
+    text-transform: uppercase; letter-spacing: .08em;
+  }
+  .mobile-menu a:hover { background: var(--surface2); color: var(--white); }
+  .mobile-menu .m-cta {
+    margin-top: 8px;
+    background: var(--accent); color: var(--bg) !important;
+    text-align: center; font-weight: 600;
+  }
+
+  /* ─── PAGE SYSTEM ─── */
+  .page { display: none; padding-top: var(--header-h); min-height: 100vh; }
+  .page.active { display: block; }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 60px); }
+
+  /* ─── SECTION ─── */
+  .section { padding: 80px 0; }
+  .section-sm { padding: 48px 0; }
+
+  .section-label {
+    font-size: .7rem; font-weight: 600; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .section-title { margin-bottom: 20px; }
+  .section-sub { color: var(--muted); font-size: .95rem; max-width: 560px; }
+
+  .divider { height: 1px; background: var(--border); margin: 0; }
+
+  /* ─── HERO ─── */
+  #page-home { display: block; }
+
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 100px clamp(20px, 5vw, 60px) 80px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(46,196,182,.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 20% 80%, rgba(46,196,182,.04) 0%, transparent 50%),
+      linear-gradient(160deg, #050505 0%, #080f0e 50%, #050505 100%);
+  }
+
+  /* Compass rose decoration */
+  .compass-deco {
+    position: absolute; right: -80px; top: 50%;
+    transform: translateY(-50%);
+    width: min(600px, 55vw); height: min(600px, 55vw);
+    opacity: .06;
+    animation: spin-slow 60s linear infinite;
+  }
+  @keyframes spin-slow { to { transform: translateY(-50%) rotate(360deg); } }
+
+  .hero-content {
+    position: relative; z-index: 1;
+    max-width: 1280px; width: 100%;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: .75rem; font-weight: 600; letter-spacing: .25em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 32px; height: 1px; background: var(--accent);
+  }
+
+  .hero h1 {
+    margin-bottom: 24px;
+    max-width: 720px;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+
+  .hero-sub {
+    font-size: 1.05rem; color: var(--muted);
+    max-width: 500px; margin-bottom: 48px; line-height: 1.8;
+  }
+
+  .hero-actions {
+    display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: var(--bg);
+    font-size: .875rem; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; padding: 14px 28px; border-radius: 4px;
+    border: none; cursor: pointer;
+    transition: background .2s, transform .15s;
+  }
+  .btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); color: var(--bg); }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--white);
+    font-size: .875rem; font-weight: 500; letter-spacing: .06em;
+    text-transform: uppercase; padding: 14px 28px; border-radius: 4px;
+    border: 1px solid var(--border); cursor: pointer;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); background: rgba(46,196,182,.08); color: var(--white); }
+
+  .hero-stats {
+    margin-top: 72px; padding-top: 40px;
+    border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; gap: 40px;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Inter', sans-serif;
+    font-size: 2.8rem; font-weight: 700; color: var(--white);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-top: 4px; }
+
+  /* ─── GRID CARDS ─── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+  .card-icon {
+    width: 44px; height: 44px; border-radius: 8px;
+    background: rgba(46,196,182,.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 16px;
+  }
+
+  /* ─── О НАС ─── */
+  .timeline {
+    position: relative; padding-left: 28px;
+    border-left: 2px solid var(--border);
+    display: flex; flex-direction: column; gap: 40px;
+  }
+  .timeline-item { position: relative; }
+  .timeline-dot {
+    position: absolute; left: -36px; top: 4px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--bg);
+    box-shadow: 0 0 0 3px rgba(46,196,182,.25);
+  }
+  .timeline-year {
+    font-size: .75rem; font-weight: 600; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 6px;
+  }
+  .timeline-title { font-family: 'Inter', sans-serif; font-size: 1.2rem; color: var(--white); margin-bottom: 6px; }
+  .timeline-text { font-size: .9rem; color: var(--muted); }
+
+  .mission-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+    border-radius: 8px; overflow: hidden; border: 1px solid var(--border);
+  }
+  .mission-card {
+    background: var(--surface); padding: 36px 28px;
+  }
+  .mission-card:nth-child(2) { border-left: 1px solid var(--border); }
+  .mission-card:nth-child(3) { border-top: 1px solid var(--border); }
+  .mission-card:nth-child(4) { border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
+
+  .ano-block {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 36px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+  }
+
+  .info-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; }
+  .info-label { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .info-val { color: var(--white); font-size: .95rem; }
+
+  /* ─── СООБЩЕСТВО ─── */
+  .member-cards {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;
+  }
+  .member-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden;
+    transition: transform .2s, border-color .2s;
+  }
+  .member-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .member-avatar {
+    height: 200px;
+    background: linear-gradient(135deg, var(--surface2) 0%, #0a1a18 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+  .member-info { padding: 16px; }
+  .member-name { color: var(--white); font-weight: 600; margin-bottom: 4px; }
+  .member-role { font-size: .8rem; color: var(--muted); }
+  .member-city { font-size: .75rem; color: var(--accent); margin-top: 4px; }
+
+  .values-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px;
+  }
+  .value-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 20px;
+  }
+  .value-num {
+    font-family: 'Inter', sans-serif;
+    font-size: 2rem; color: var(--accent); line-height: 1; flex-shrink: 0;
+  }
+
+  .join-steps {
+    display: flex; flex-direction: column; gap: 0;
+    max-width: 600px;
+  }
+  .join-step {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .join-step:last-child { border-bottom: none; }
+  .step-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(46,196,182,.12); border: 1px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem; color: var(--accent); flex-shrink: 0;
+  }
+
+  /* ─── ПРОЕКТЫ ─── */
+  .projects-nav {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 48px;
+  }
+  .proj-tab {
+    background: transparent; border: 1px solid var(--border);
+    color: var(--muted); font-size: .8rem; font-weight: 500;
+    letter-spacing: .06em; text-transform: uppercase;
+    padding: 8px 16px; border-radius: 4px; cursor: pointer;
+    transition: all .2s;
+  }
+  .proj-tab:hover { border-color: var(--accent); color: var(--white); }
+  .proj-tab.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+  .proj-content { display: none; }
+  .proj-content.active { display: block; }
+
+  .proj-hero {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden; margin-bottom: 24px;
+  }
+  .proj-hero-banner {
+    height: 240px;
+    display: flex; align-items: flex-end;
+    padding: 28px;
+    background: linear-gradient(135deg, #081210 0%, #0e1e1a 100%);
+    position: relative; overflow: hidden;
+  }
+  .proj-hero-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.7) 0%, transparent 60%);
+  }
+  .proj-hero-text { position: relative; z-index: 1; }
+  .proj-hero-label {
+    font-size: .7rem; font-weight: 600; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+  }
+  .proj-hero-title { font-family: 'Inter', sans-serif; font-size: 2rem; color: var(--white); }
+  .proj-hero-body { padding: 28px; }
+
+  .stats-row {
+    display: flex; flex-wrap: wrap; gap: 32px; margin-top: 24px;
+    padding-top: 24px; border-top: 1px solid var(--border);
+  }
+  .stat-box { }
+  .stat-box .stat-num { font-size: 2rem; }
+  .stat-box .stat-label { font-size: .75rem; }
+
+  .photo-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px;
+    margin-top: 20px;
+  }
+  .photo-placeholder {
+    height: 140px; border-radius: 6px;
+    background: var(--surface2); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; color: var(--muted);
+  }
+
+  .year-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .year-tab {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--muted); font-size: .8rem; padding: 6px 14px;
+    border-radius: 4px; cursor: pointer; transition: all .2s;
+  }
+  .year-tab.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+  /* ─── ПОЕЗДКИ ─── */
+  .map-placeholder {
+    height: 420px; border-radius: 8px;
+    background: var(--surface); border: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; color: var(--muted); position: relative; overflow: hidden;
+  }
+  .map-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(46,196,182,.06) 0%, transparent 70%);
+  }
+
+  .routes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .route-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 20px;
+  }
+  .route-status {
+    display: inline-block; font-size: .7rem; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 20px; margin-bottom: 10px;
+  }
+  .status-done { background: rgba(100,200,100,.1); color: #6ec87e; border: 1px solid rgba(100,200,100,.2); }
+  .status-plan { background: rgba(46,196,182,.1); color: var(--accent); border: 1px solid rgba(46,196,182,.2); }
+
+  /* ─── МЕДИА ─── */
+  .media-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;
+  }
+  .social-post {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden;
+    transition: transform .2s, border-color .2s;
+  }
+  .social-post:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .post-image {
+    height: 200px; background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+  }
+  .post-body { padding: 16px; }
+  .post-source {
+    font-size: .75rem; color: var(--accent);
+    text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px;
+  }
+  .post-text { font-size: .9rem; color: var(--muted); line-height: 1.6; }
+
+  .video-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px;
+  }
+  .video-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden;
+    transition: transform .2s; cursor: pointer;
+  }
+  .video-card:hover { transform: translateY(-3px); }
+  .video-thumb {
+    height: 180px; background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .play-btn {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: rgba(46,196,182,.9);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+  .video-info { padding: 16px; }
+
+  /* ─── СОТРУДНИЧЕСТВО ─── */
+  .collab-hero {
+    background: linear-gradient(135deg, var(--surface) 0%, #061210 100%);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 56px; margin-bottom: 48px;
+  }
+
+  .formats-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .format-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 28px;
+    transition: border-color .2s;
+  }
+  .format-card:hover { border-color: var(--accent); }
+
+  .prizes-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px;
+  }
+  .prize-item {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 20px; text-align: center;
+  }
+  .prize-icon { font-size: 2rem; margin-bottom: 10px; }
+
+  .collab-cta {
+    background: var(--accent); border-radius: 8px;
+    padding: 56px; text-align: center; margin-top: 48px;
+  }
+  .collab-cta h2 { color: #050505; }
+  .collab-cta p { color: rgba(5,5,5,.65); margin: 16px 0 32px; }
+  .btn-dark {
+    background: var(--bg); color: var(--white);
+    font-size: .875rem; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; padding: 14px 32px; border-radius: 4px;
+    border: none; cursor: pointer; display: inline-block;
+    transition: background .2s;
+  }
+  .btn-dark:hover { background: #111111; color: var(--white); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 64px 0 32px;
+  }
+
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand .logo { margin-bottom: 16px; }
+  .footer-brand p { font-size: .9rem; color: var(--muted); max-width: 280px; }
+
+  .footer-col h4 { color: var(--white); margin-bottom: 20px; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a { color: var(--muted); font-size: .875rem; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--white); }
+
+  .donate-block {
+    background: rgba(46,196,182,.08); border: 1px solid rgba(46,196,182,.2);
+    border-radius: 8px; padding: 24px; margin-top: 16px;
+  }
+  .donate-block h4 { color: var(--accent); font-size: .9rem; margin-bottom: 8px; }
+  .donate-block p { font-size: .85rem; color: var(--muted); margin-bottom: 12px; }
+  .donate-block .btn-primary { font-size: .8rem; padding: 10px 20px; }
+
+  .social-links {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;
+  }
+  .social-link {
+    width: 38px; height: 38px; border-radius: 8px;
+    background: var(--surface2); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: var(--muted); transition: all .2s;
+    cursor: pointer;
+  }
+  .social-link:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border); padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  }
+  .footer-bottom p { font-size: .8rem; color: var(--muted); }
+  .footer-bottom a { color: var(--muted); font-size: .8rem; }
+  .footer-bottom a:hover { color: var(--white); }
+
+  .download-logo {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border); border-radius: 4px;
+    padding: 8px 14px; font-size: .8rem; color: var(--muted);
+    transition: all .2s;
+  }
+  .download-logo:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ─── MISC ─── */
+  .tag {
+    display: inline-block; font-size: .7rem; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase;
+    background: rgba(46,196,182,.12); color: var(--accent);
+    border: 1px solid rgba(46,196,182,.2); border-radius: 4px;
+    padding: 3px 10px;
+  }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+
+  /* ─── CHAT BLOCK ─── */
+  .chat-block {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 32px;
+    display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between;
+  }
+
+  /* ─── PAGE HERO ─── */
+  .page-hero {
+    padding: 60px 0 48px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0;
+  }
+  .page-hero .section-label { margin-bottom: 12px; }
+  .page-hero h1 { margin-bottom: 12px; }
+  .page-hero-sub { font-size: 1rem; color: var(--muted); max-width: 520px; }
+
+  /* ─── CONTENT ZONE (prototype placeholder) ─── */
+  .content-zone {
+    border: 1.5px dashed var(--border);
+    border-radius: 8px; padding: 32px 24px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; text-align: center; min-height: 140px;
+    background: rgba(255,255,255,.015);
+    position: relative;
+  }
+  .content-zone-label {
+    font-size: .7rem; font-weight: 600; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 4px;
+  }
+  .content-zone-title { font-size: .9rem; color: var(--text); font-weight: 500; }
+  .content-zone-hint { font-size: .8rem; color: var(--muted); }
+  .content-zone-badge {
+    position: absolute; top: 12px; right: 12px;
+    font-size: .65rem; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; background: var(--accent-dim);
+    color: var(--accent); border: 1px solid rgba(46,196,182,.2);
+    padding: 3px 8px; border-radius: 4px;
+  }
+  .cz-photo { font-size: 2rem; margin-bottom: 4px; }
+
+  /* ─── INLINE TAG PILL ─── */
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 20px; padding: 5px 12px;
+    font-size: .78rem; color: var(--muted);
+  }
+  .pill-accent { background: var(--accent-dim); border-color: rgba(46,196,182,.2); color: var(--accent); }
+
+  /* ─── SOCIAL ROW ─── */
+  .social-row {
+    display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+  }
+  .social-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 10px 16px;
+    font-size: .8rem; font-weight: 500; color: var(--text);
+    cursor: pointer; transition: all .2s;
+  }
+  .social-btn:hover { border-color: var(--accent); color: var(--white); }
+  .social-btn .ic { font-size: 1rem; }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px; margin-bottom: 32px;
+  }
+  .section-header-right { font-size: .85rem; color: var(--muted); }
+
+  /* Smooth page transitions */
+  .page { animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { display: none; }
+    .header-cta { display: none; }
+    .burger { display: flex; }
+    .two-col { grid-template-columns: 1fr; }
+    .three-col { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .mission-grid { grid-template-columns: 1fr; }
+    .ano-block { grid-template-columns: 1fr; }
+    .formats-grid { grid-template-columns: 1fr; }
+    .routes-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .three-col { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     HEADER
+════════════════════════════════════════════ -->
+<header>
+  <div class="header-inner">
+    <div class="logo" onclick="showPage('home')">
+      <div class="logo-icon">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="18" r="16" stroke="#2EC4B6" stroke-width="1.2"/>
+          <!-- 8-pointed compass star -->
+          <polygon points="18,3 20.2,15 18,19 15.8,15" fill="#2EC4B6"/>
+          <polygon points="18,33 20.2,21 18,17 15.8,21" fill="#2EC4B6" opacity="0.45"/>
+          <polygon points="33,18 21,20.2 17,18 21,15.8" fill="#2EC4B6" opacity="0.7"/>
+          <polygon points="3,18 15,20.2 19,18 15,15.8" fill="#2EC4B6" opacity="0.45"/>
+          <polygon points="28.8,7.2 20.5,16.5 17,19 19.5,15.5" fill="#2EC4B6" opacity="0.4"/>
+          <polygon points="7.2,28.8 15.5,19.5 19,17 16.5,20.5" fill="#2EC4B6" opacity="0.4"/>
+          <polygon points="28.8,28.8 19.5,20.5 17,17 20.5,19.5" fill="#2EC4B6" opacity="0.4"/>
+          <polygon points="7.2,7.2 16.5,15.5 19,19 15.5,16.5" fill="#2EC4B6" opacity="0.4"/>
+          <circle cx="18" cy="18" r="2.5" fill="#2EC4B6"/>
+          <circle cx="18" cy="18" r="1.2" fill="#050505"/>
+        </svg>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0">
+        <span class="logo-text">Windrose</span>
+        <span style="font-size:.6rem;letter-spacing:.12em;color:var(--accent);font-weight:500;text-transform:uppercase">мсс · Kazan</span>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#" onclick="showPage('about'); return false;" id="nav-about">О нас</a>
+      <a href="#" onclick="showPage('community'); return false;" id="nav-community">Сообщество</a>
+      <a href="#" onclick="showPage('projects'); return false;" id="nav-projects">Проекты</a>
+      <a href="#" onclick="showPage('trips'); return false;" id="nav-trips">Поездки</a>
+      <a href="#" onclick="showPage('media'); return false;" id="nav-media">Медиа</a>
+      <a href="#" onclick="showPage('collab'); return false;" id="nav-collab">Сотрудничество</a>
+    </nav>
+
+    <a href="#" class="header-cta" onclick="showPage('collab'); return false;">Сотрудничать</a>
+
+    <button class="burger" id="burger" onclick="toggleMenu()" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Мобильное меню -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('about'); toggleMenu(); return false;">О нас</a>
+  <a href="#" onclick="showPage('community'); toggleMenu(); return false;">Сообщество</a>
+  <a href="#" onclick="showPage('projects'); toggleMenu(); return false;">Проекты</a>
+  <a href="#" onclick="showPage('trips'); toggleMenu(); return false;">Поездки</a>
+  <a href="#" onclick="showPage('media'); toggleMenu(); return false;">Медиа</a>
+  <a href="#" onclick="showPage('collab'); toggleMenu(); return false;">Сотрудничество</a>
+  <a href="#" class="m-cta" onclick="showPage('collab'); toggleMenu(); return false;">Сотрудничать →</a>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     СТРАНИЦА: ГЛАВНАЯ
+════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-bg"></div>
+
+    <!-- Compass rose decoration -->
+    <svg class="compass-deco" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="180" stroke="#2EC4B6" stroke-width="1"/>
+      <circle cx="200" cy="200" r="140" stroke="#2EC4B6" stroke-width="0.5"/>
+      <circle cx="200" cy="200" r="100" stroke="#2EC4B6" stroke-width="0.5"/>
+      <circle cx="200" cy="200" r="60" stroke="#2EC4B6" stroke-width="0.5"/>
+      <line x1="200" y1="20" x2="200" y2="380" stroke="#2EC4B6" stroke-width="1"/>
+      <line x1="20" y1="200" x2="380" y2="200" stroke="#2EC4B6" stroke-width="1"/>
+      <line x1="73" y1="73" x2="327" y2="327" stroke="#2EC4B6" stroke-width="0.5"/>
+      <line x1="327" y1="73" x2="73" y2="327" stroke="#2EC4B6" stroke-width="0.5"/>
+      <polygon points="200,20 207,190 200,210 193,190" fill="#2EC4B6"/>
+      <polygon points="200,380 207,210 200,190 193,210" fill="#2EC4B6" opacity="0.4"/>
+      <polygon points="380,200 210,207 190,200 210,193" fill="#2EC4B6" opacity="0.7"/>
+      <polygon points="20,200 190,207 210,200 190,193" fill="#2EC4B6" opacity="0.4"/>
+      <circle cx="200" cy="200" r="8" fill="#2EC4B6"/>
+      <circle cx="200" cy="200" r="4" fill="#050505"/>
+      <text x="200" y="44" text-anchor="middle" fill="#2EC4B6" font-size="14" font-family="Inter,sans-serif" font-weight="600">С</text>
+      <text x="200" y="368" text-anchor="middle" fill="#2EC4B6" font-size="14" font-family="Inter,sans-serif" font-weight="600">Ю</text>
+      <text x="368" y="205" text-anchor="middle" fill="#2EC4B6" font-size="14" font-family="Inter,sans-serif" font-weight="600">В</text>
+      <text x="30" y="205" text-anchor="middle" fill="#2EC4B6" font-size="14" font-family="Inter,sans-serif" font-weight="600">З</text>
+    </svg>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">MCC · Казань · с 2008 года</div>
+      <h1>Своей<br><em>дорогой</em></h1>
+      <p class="hero-sub">WindRose MCC Kazan с 2008 года развивает мотодвижение в Казани — проводим мотоликбез, акции на дорогах и ежегодные события для всех, кто любит двухколёсный мир.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('community')">Вступить в сообщество</button>
+        <button class="btn-ghost" onclick="showPage('about')">Узнать о нас</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">2008</div>
+          <div class="stat-label">Год основания</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">15<span>+</span></div>
+          <div class="stat-label">Лет в пути</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">300<span>+</span></div>
+          <div class="stat-label">Участниц</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">6</div>
+          <div class="stat-label">Проектов</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     СТРАНИЦА: О НАС
+════════════════════════════════════════════ -->
+<div id="page-about" class="page">
+
+  <!-- ── PAGE HEADER ── -->
+  <div class="page-hero">
+    <div class="container">
+      <div class="section-label">О нас</div>
+      <h1 style="font-size:clamp(2rem,5vw,3.5rem)">WindRose MCC Kazan</h1>
+      <p class="page-hero-sub">Мотоциклетное сообщество Казани. С 2008 года развиваем мотодвижение, объединяем людей и создаём традиции.</p>
+    </div>
+  </div>
+
+  <!-- ── 1. ИСТОРИЯ (ТАЙМЛАЙН) ── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-label">01 — История</div>
+          <h2 class="section-title">Таймлайн</h2>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2008</div>
+            <div class="timeline-title">Основание MCC WindRose</div>
+            <div class="timeline-text">Первые участницы, первые выезды, первые традиции — рождение сообщества в Казани.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">20__</div>
+            <div class="timeline-title">Событие / веха</div>
+            <div class="timeline-text">Место для текста — добавь ключевые моменты истории сообщества.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">20__</div>
+            <div class="timeline-title">Событие / веха</div>
+            <div class="timeline-text">Место для текста.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">20__</div>
+            <div class="timeline-title">Событие / веха</div>
+            <div class="timeline-text">Место для текста.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--accent-light);box-shadow:0 0 0 4px rgba(46,196,182,.2)"></div>
+            <div class="timeline-year">2025</div>
+            <div class="timeline-title">Сегодня</div>
+            <div class="timeline-text">300+ участниц, 15 лет в пути, 6 активных проектов.</div>
+          </div>
+        </div>
+        <div class="content-zone" style="min-height:320px">
+          <div class="content-zone-badge">Фото / видео</div>
+          <div class="cz-photo">🖼️</div>
+          <div class="content-zone-label">Архивные фото</div>
+          <div class="content-zone-title">Галерея из истории сообщества</div>
+          <div class="content-zone-hint">Фото разных лет, первые мероприятия</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── 2. МИССИЯ И ЦЕЛИ ── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">02 — Миссия и цели</div>
+      <h2 class="section-title" style="margin-bottom:32px">Зачем мы существуем</h2>
+      <div class="mission-grid">
+        <div class="mission-card">
+          <div class="card-icon">🧭</div>
+          <h4>Миссия</h4>
+          <p style="margin-top:10px;font-size:.9rem;color:var(--muted)">Развивать мотодвижение в Казани, объединять участников, создавать безопасную среду и традиции для всех, кто любит двухколёсный мир.</p>
+        </div>
+        <div class="mission-card">
+          <div class="card-icon">🎯</div>
+          <h4>Безопасность</h4>
+          <p style="margin-top:10px;font-size:.9rem;color:var(--muted)">Мотоликбез, акции на дорогах, обучение — делаем мотожизнь безопаснее для всех участников движения.</p>
+        </div>
+        <div class="mission-card">
+          <div class="card-icon">🤝</div>
+          <h4>Сообщество</h4>
+          <p style="margin-top:10px;font-size:.9rem;color:var(--muted)">Выезды, события, мотодевичники — создаём пространство, где каждая чувствует себя своей.</p>
+        </div>
+        <div class="mission-card">
+          <div class="card-icon">✨</div>
+          <h4>Традиции</h4>
+          <p style="margin-top:10px;font-size:.9rem;color:var(--muted)">15 лет ежегодных ритуалов: открытие сезона, поездки, конкурсы — каждый год особенный.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── 3. ДЛЯ КОГО МЫ ── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">03 — Для кого мы</div>
+      <h2 class="section-title" style="margin-bottom:32px">Кто к нам приходит</h2>
+      <div class="cards-grid">
+        <div class="card" style="display:flex;gap:16px;align-items:flex-start">
+          <div class="card-icon" style="flex-shrink:0">🏍️</div>
+          <div>
+            <h4>Опытные мотоциклистки</h4>
+            <p style="font-size:.9rem;color:var(--muted);margin-top:6px">Те, кто уже в седле — ищут компанию для выездов, новые маршруты и живое общение.</p>
+          </div>
+        </div>
+        <div class="card" style="display:flex;gap:16px;align-items:flex-start">
+          <div class="card-icon" style="flex-shrink:0">🌱</div>
+          <div>
+            <h4>Начинающие</h4>
+            <p style="font-size:.9rem;color:var(--muted);margin-top:6px">Только купила байк или ещё думаешь — здесь помогут советом, мотоликбезом и поддержкой.</p>
+          </div>
+        </div>
+        <div class="card" style="display:flex;gap:16px;align-items:flex-start">
+          <div class="card-icon" style="flex-shrink:0">🤍</div>
+          <div>
+            <h4>Все, кто любит мотомир</h4>
+            <p style="font-size:.9rem;color:var(--muted);margin-top:6px">Мотопассажиры, болельщики, друзья — мотокультура открыта для всех.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── 4. АНО ── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">04 — АНО</div>
+      <h2 class="section-title" style="margin-bottom:32px">Официальная информация</h2>
+      <div class="ano-block">
+        <div>
+          <div class="info-row">
+            <span class="info-label">Полное название</span>
+            <span class="info-val">АНО «WINDROSE MCC Kazan»</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">ИНН</span>
+            <span class="info-val">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">ОГРН</span>
+            <span class="info-val">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Юридический адрес</span>
+            <span class="info-val">г. Казань</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Основана</span>
+            <span class="info-val">2008</span>
+          </div>
+        </div>
+        <div>
+          <div class="info-row">
+            <span class="info-label">Председатель</span>
+            <span class="info-val">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Email</span>
+            <span class="info-val">info@windrose.ru</span>
+          </div>
+          <p style="font-size:.85rem;color:var(--muted);margin-top:20px;line-height:1.7">Все финансовые операции прозрачны. Ежегодно публикуем отчёт о расходовании средств. Донаты идут на организацию мероприятий и развитие сообщества.</p>
+          <div class="content-zone" style="margin-top:20px;min-height:80px">
+            <div class="content-zone-label">Документы</div>
+            <div class="content-zone-title">Устав, отчёты, свидетельства</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── 5. СОЦСЕТИ ── -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="section-label">05 — Соцсети</div>
+      <h3 style="margin-bottom:24px">Мы здесь</h3>
+      <div class="social-row">
+        <div class="social-btn"><span class="ic">В</span> ВКонтакте</div>
+        <div class="social-btn"><span class="ic">✈</span> Telegram</div>
+        <div class="social-btn"><span class="ic">▶</span> RuTube</div>
+        <div class="social-btn"><span class="ic">◻</span> Instagram</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     СТРАНИЦА: СООБЩЕСТВО
+════════════════════════════════════════════ -->
+<div id="page-community" class="page">
+
+  <div class="page-hero">
+    <div class="container">
+      <div class="section-label">Сообщество</div>
+      <h1 style="font-size:clamp(2rem,5vw,3.5rem)">Наши люди</h1>
+      <p class="page-hero-sub">Нас объединяет не просто мотоцикл — нас объединяет дорога, которую мы выбираем.</p>
+    </div>
+  </div>
+
+  <!-- ── 1. УЧАСТНИЦЫ ── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-label">01 — Участницы</div>
+          <h2 class="section-title">Карточки участниц</h2>
+        </div>
+        <div class="section-header-right">300+ участниц · обновляется</div>
+      </div>
+      <div class="member-cards">
+        <div class="member-card">
+          <div class="member-avatar">🏍️</div>
+          <div class="member-info">
+            <div class="member-name">Имя участницы</div>
+            <div class="member-role">Роль / стаж</div>
+            <div class="member-city">📍 Казань</div>
+          </div>
+        </div>
+        <div class="member-card">
+          <div class="member-avatar">⚡</div>
+          <div class="member-info">
+            <div class="member-name">Имя участницы</div>
+            <div class="member-role">Роль / стаж</div>
+            <div class="member-city">📍 Казань</div>
+          </div>
+        </div>
+        <div class="member-card">
+          <div class="member-avatar">🌿</div>
+          <div class="member-info">
+            <div class="member-name">Имя участницы</div>
+            <div class="member-role">Роль / стаж</div>
+            <div class="member-city">📍 Казань</div>
+          </div>
+        </div>
+        <div class="member-card">
+          <div class="member-avatar">🔥</div>
+          <div class="member-info">
+            <div class="member-name">Имя участницы</div>
+            <div class="member-role">Роль / стаж</div>
+            <div class="member-city">📍 Казань</div>
+          </div>
+        </div>
+        <div class="member-card">
+          <div class="member-avatar" style="font-size:2rem;letter-spacing:-.02em">300+</div>
+          <div class="member-info">
+            <div class="member-name">И все остальные</div>
+            <div class="member-role">Участницы сообщества</div>
+            <div class="member-city">📍 Казань и не только</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── 2. ЦЕННОСТИ ── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">02 — Ценности</div>
+      <h2 class="section-title" style="margin-bottom:32px">Что нас объединяет</h2>
+      <div class="values-grid">
+        <div class="value-item">
+          <div class="value-num">01</div>
+          <div><h4>Свобода</h4><p style="font-size:.875rem;color:var(--muted);margin-top:4px">Право выбирать свой путь — на байке и в жизни.</p></div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">02</div>
+          <div><h4>Безопасность</h4><p style="font-size:.875rem;color:var(--muted);margin-top:4px">Ответственность на дороге — наш общий приоритет.</p></div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">03</div>
+          <div><h4>Поддержка</h4><p style="font-size:.875rem;color:var(--muted);margin-top:4px">Здесь нет чужих — только свои.</p></div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">04</div>
+          <div><h4>Традиции</h4><p style="font-size:.875rem;color:var(--muted);margin-top:4px">15 лет традиций, которые делают нас семьёй.</p></div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">05</div>
+          <div><h4>Развитие</h4><p style="font-size:.875rem;color:var(--muted);margin-top:4px">Учимся, растём и вдохновляем друг друга.</p></div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">06</div>
+          <div><h4>Открытость</h4><p style="font-size:.875rem;color:var(--muted);margin-top:4px">Добро пожаловать — для всех, кто любит мотомир.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── 3. КАЗАНСКИЙ ЖЕНСКИЙ МОТОЧАТ ── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">03 — Казанский женский моточат</div>
+      <div class="two-col">
+        <div>
+          <h2 class="section-title">Казанский<br>женский моточат</h2>
+          <p style="color:var(--muted);margin-top:16px;margin-bottom:24px;font-size:.95rem;line-height:1.8">Главный чат для мотоциклисток Казани и Татарстана. Обсуждаем поездки, байки, делимся опытом и просто живём мотожизнью вместе.</p>
+          <div class="chat-block">
+            <div>
+              <div class="stat-num" style="font-size:2.2rem">150<span style="color:var(--accent)">+</span></div>
+              <div class="stat-label">участниц в чате</div>
+            </div>
+            <button class="btn-primary" style="font-size:.8rem">Вступить в чат →</button>
+          </div>
+        </div>
+        <div class="content-zone" style="min-height:280px">
+          <div class="content-zone-badge">Скриншоты</div>
+          <div class="cz-photo">💬</div>
+          <div class="content-zone-label">Превью чата</div>
+          <div class="content-zone-title">Скриншоты переписки, атмосфера</div>
+          <div class="content-zone-hint">Что обсуждают, как выглядит общение</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── 4. КАК ВСТУПИТЬ ── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">04 — Как вступить в WR</div>
+      <div class="two-col">
+        <div>
+          <h2 class="section-title">Хочу<br>в сообщество</h2>
+          <p style="color:var(--muted);margin-top:16px;font-size:.95rem">Вступление простое — мы рады всем, кто разделяет нашу любовь к мотоциклам.</p>
+        </div>
+        <div>
+          <div class="join-steps">
+            <div class="join-step">
+              <div class="step-num">1</div>
+              <div>
+                <h4>Заполни анкету</h4>
+                <p style="font-size:.875rem;color:var(--muted);margin-top:4px">Расскажи о себе, своём байке и о том, почему хочешь к нам.</p>
+              </div>
+            </div>
+            <div class="join-step">
+              <div class="step-num">2</div>
+              <div>
+                <h4>Познакомься с нами</h4>
+                <p style="font-size:.875rem;color:var(--muted);margin-top:4px">Добавим в чат, познакомим с участницами.</p>
+              </div>
+            </div>
+            <div class="join-step">
+              <div class="step-num">3</div>
+              <div>
+                <h4>Поехали!</h4>
+                <p style="font-size:.875rem;color:var(--muted);margin-top:4px">Участвуй в поездках и событиях — всё открыто для тебя.</p>
+              </div>
+            </div>
+          </div>
+          <button class="btn-primary" style="margin-top:24px">Подать заявку</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     СТРАНИЦА: ПРОЕКТЫ
+════════════════════════════════════════════ -->
+<div id="page-projects" class="page">
+
+  <div class="page-hero">
+    <div class="container">
+      <div class="section-label">Проекты</div>
+      <h1 style="font-size:clamp(2rem,5vw,3.5rem)">Что мы делаем</h1>
+      <p class="page-hero-sub">6 направлений, которые развивают мотокультуру, объединяют людей и создают традиции.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="projects-nav">
+        <button class="proj-tab active" onclick="showProject('attention')">Внимание мотоциклист</button>
+        <button class="proj-tab" onclick="showProject('likbez')">Мотоликбез</button>
+        <button class="proj-tab" onclick="showProject('devichnik')">Мотодевичник</button>
+        <button class="proj-tab" onclick="showProject('missmoto')">Мисс Мото</button>
+        <button class="proj-tab" onclick="showProject('calendars')">Календари</button>
+        <button class="proj-tab" onclick="showProject('volunteers')">Волонтёры</button>
+      </div>
+
+      <!-- ── ВНИМАНИЕ МОТОЦИКЛИСТ ── -->
+      <div class="proj-content active" id="proj-attention">
+        <div class="proj-hero">
+          <div class="proj-hero-banner" style="background:linear-gradient(135deg,#081210,#0d1e1b)">
+            <div class="proj-hero-text">
+              <div class="proj-hero-label">Социальная акция · ежегодно</div>
+              <div class="proj-hero-title">Внимание, мотоциклист!</div>
+            </div>
+          </div>
+          <div class="proj-hero-body">
+            <p style="color:var(--muted);font-size:.95rem;max-width:640px">Ежегодная акция, которая напоминает автомобилистам: мотоциклисты — такие же участники движения. Выходим на улицы, взаимодействуем с водителями, собираем охваты.</p>
+            <div class="stats-row">
+              <div class="stat-box"><div class="stat-num">50<span style="color:var(--accent)">К+</span></div><div class="stat-label">Охват аудитории</div></div>
+              <div class="stat-box"><div class="stat-num">4</div><div class="stat-label">Года проведения</div></div>
+              <div class="stat-box"><div class="stat-num">200<span style="color:var(--accent)">+</span></div><div class="stat-label">Участниц</div></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:4px">
+          <div class="content-zone" style="min-height:200px">
+            <div class="content-zone-badge">Фото</div>
+            <div class="cz-photo">📸</div>
+            <div class="content-zone-label">Фотогалерея акции</div>
+            <div class="content-zone-title">Фото с мероприятий по годам</div>
+          </div>
+          <div class="content-zone" style="min-height:200px">
+            <div class="content-zone-badge">Описание</div>
+            <div class="cz-photo">📋</div>
+            <div class="content-zone-label">Описание акции</div>
+            <div class="content-zone-title">Цели, формат, как принять участие</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── МОТОЛИКБЕЗ ── -->
+      <div class="proj-content" id="proj-likbez">
+        <div class="proj-hero">
+          <div class="proj-hero-banner" style="background:linear-gradient(135deg,#081210,#0d1e1b)">
+            <div class="proj-hero-text">
+              <div class="proj-hero-label">Образовательный формат</div>
+              <div class="proj-hero-title">Мотоликбез</div>
+            </div>
+          </div>
+          <div class="proj-hero-body">
+            <p style="color:var(--muted);font-size:.95rem;max-width:640px">Образовательные встречи для мотоциклистов: техника, безопасность, ПДД, психология на дороге. Приглашаем экспертов, проводим практику.</p>
+            <div style="margin-top:28px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+              <div class="card"><div class="card-icon">🎤</div><h4>Лекции</h4><p style="font-size:.85rem;color:var(--muted);margin-top:8px">Эксперты: инструкторы, механики, медики</p></div>
+              <div class="card"><div class="card-icon">🏍️</div><h4>Практика</h4><p style="font-size:.85rem;color:var(--muted);margin-top:8px">Отработка навыков на площадке</p></div>
+              <div class="card"><div class="card-icon">💬</div><h4>Q&A</h4><p style="font-size:.85rem;color:var(--muted);margin-top:8px">Ответы от опытных участниц</p></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:4px">
+          <div class="content-zone" style="min-height:180px">
+            <div class="content-zone-badge">Фото / видео</div>
+            <div class="cz-photo">📸</div>
+            <div class="content-zone-label">Фото с занятий</div>
+            <div class="content-zone-title">Как проходит мотоликбез</div>
+          </div>
+          <div class="content-zone" style="min-height:180px">
+            <div class="content-zone-badge">Анонс</div>
+            <div class="cz-photo">📅</div>
+            <div class="content-zone-label">Следующее занятие</div>
+            <div class="content-zone-title">Дата, тема, как записаться</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── МОТОДЕВИЧНИК ── -->
+      <div class="proj-content" id="proj-devichnik">
+        <div class="proj-hero">
+          <div class="proj-hero-banner" style="background:linear-gradient(135deg,#081512,#0f2018)">
+            <div class="proj-hero-text">
+              <div class="proj-hero-label">Ежегодное мероприятие</div>
+              <div class="proj-hero-title">Мотодевичник</div>
+            </div>
+          </div>
+          <div class="proj-hero-body">
+            <p style="color:var(--muted);font-size:.95rem;max-width:640px">Главное событие сезона — ежегодная встреча участниц. Конкурсы, фотосессии, выезды, живое общение. Каждый год — особенная атмосфера.</p>
+            <div class="year-tabs" style="margin-top:24px">
+              <div class="year-tab active">2025</div>
+              <div class="year-tab">2024</div>
+              <div class="year-tab">2023</div>
+              <div class="year-tab">2022</div>
+              <div class="year-tab">2021</div>
+            </div>
+            <div style="background:var(--surface2);border-radius:8px;padding:24px;margin-top:8px">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start">
+                <div>
+                  <h4 style="margin-bottom:12px">Мотодевичник 2025</h4>
+                  <div class="content-zone" style="min-height:100px">
+                    <div class="content-zone-label">Описание события</div>
+                    <div class="content-zone-title">Место, дата, программа</div>
+                  </div>
+                </div>
+                <div class="content-zone" style="min-height:160px">
+                  <div class="content-zone-badge">Фото</div>
+                  <div class="cz-photo">📸</div>
+                  <div class="content-zone-label">Фотогалерея</div>
+                  <div class="content-zone-title">Фото с мероприятия</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── МИСС МОТО ── -->
+      <div class="proj-content" id="proj-missmoto">
+        <div class="proj-hero">
+          <div class="proj-hero-banner" style="background:linear-gradient(135deg,#071210,#0d1e18)">
+            <div class="proj-hero-text">
+              <div class="proj-hero-label">Ежегодный конкурс</div>
+              <div class="proj-hero-title">Мисс Мото</div>
+            </div>
+          </div>
+          <div class="proj-hero-body">
+            <p style="color:var(--muted);font-size:.95rem;max-width:640px">Конкурс, который отмечает ярких участниц сообщества. Не внешность — характер, смелость и любовь к мотоциклу.</p>
+            <div class="stats-row">
+              <div class="stat-box"><div class="stat-num">500<span style="color:var(--accent)">+</span></div><div class="stat-label">Голосов</div></div>
+              <div class="stat-box"><div class="stat-num">30<span style="color:var(--accent)">+</span></div><div class="stat-label">Участниц конкурса</div></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:4px">
+          <div>
+            <h4 style="margin-bottom:16px;color:var(--white)">Участницы</h4>
+            <div class="content-zone" style="min-height:180px">
+              <div class="content-zone-badge">Карточки</div>
+              <div class="cz-photo">👑</div>
+              <div class="content-zone-label">Карточки участниц</div>
+              <div class="content-zone-title">Фото + имя + описание</div>
+            </div>
+          </div>
+          <div>
+            <h4 style="margin-bottom:16px;color:var(--white)">Победительницы по годам</h4>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div class="route-card" style="display:flex;align-items:center;gap:14px">
+                <div style="font-size:1.5rem">🏆</div>
+                <div><div class="tag" style="margin-bottom:4px">2025</div><div style="color:var(--white);font-size:.9rem;font-weight:600">Имя победительницы</div></div>
+              </div>
+              <div class="route-card" style="display:flex;align-items:center;gap:14px">
+                <div style="font-size:1.5rem">🥇</div>
+                <div><div class="tag" style="margin-bottom:4px">2024</div><div style="color:var(--white);font-size:.9rem;font-weight:600">Имя победительницы</div></div>
+              </div>
+              <div class="route-card" style="display:flex;align-items:center;gap:14px">
+                <div style="font-size:1.5rem">🥇</div>
+                <div><div class="tag" style="margin-bottom:4px">2023</div><div style="color:var(--white);font-size:.9rem;font-weight:600">Имя победительницы</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── КАЛЕНДАРИ ── -->
+      <div class="proj-content" id="proj-calendars">
+        <div class="proj-hero">
+          <div class="proj-hero-banner" style="background:linear-gradient(135deg,#071210,#0c1e1a)">
+            <div class="proj-hero-text">
+              <div class="proj-hero-label">Медиапродукт · ежегодно</div>
+              <div class="proj-hero-title">Фотокалендари WindRose</div>
+            </div>
+          </div>
+          <div class="proj-hero-body">
+            <p style="color:var(--muted);font-size:.95rem;max-width:640px">Ежегодный фотокалендарь с участницами сообщества. Настоящие мотоциклистки, настоящие эмоции. Архив — вся история в снимках.</p>
+            <div class="year-tabs" style="margin-top:24px">
+              <div class="year-tab active">2025</div>
+              <div class="year-tab">2024</div>
+              <div class="year-tab">2023</div>
+              <div class="year-tab">2022</div>
+            </div>
+            <div style="background:var(--surface2);border-radius:8px;padding:24px;margin-top:8px">
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-bottom:20px">
+                <div class="content-zone" style="min-height:120px">
+                  <div class="cz-photo">📅</div>
+                  <div class="content-zone-hint">Январь</div>
+                </div>
+                <div class="content-zone" style="min-height:120px">
+                  <div class="cz-photo">📅</div>
+                  <div class="content-zone-hint">Февраль</div>
+                </div>
+                <div class="content-zone" style="min-height:120px">
+                  <div class="cz-photo">📅</div>
+                  <div class="content-zone-hint">Март</div>
+                </div>
+                <div class="content-zone" style="min-height:120px">
+                  <div class="cz-photo">📅</div>
+                  <div class="content-zone-hint">...</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:12px">
+                <button class="btn-ghost" style="font-size:.8rem">Скачать презентацию ↓</button>
+                <button class="btn-primary" style="font-size:.8rem">Купить календарь</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ВОЛОНТЁРЫ ── -->
+      <div class="proj-content" id="proj-volunteers">
+        <div class="proj-hero">
+          <div class="proj-hero-banner" style="background:linear-gradient(135deg,#071210,#0c1e1a)">
+            <div class="proj-hero-text">
+              <div class="proj-hero-label">Команда сообщества</div>
+              <div class="proj-hero-title">Волонтёры</div>
+            </div>
+          </div>
+          <div class="proj-hero-body">
+            <p style="color:var(--muted);font-size:.95rem;max-width:640px">Волонтёры — сердце WindRose. Помогают организовывать события, создавать контент, встречать новых участниц.</p>
+            <div class="cards-grid" style="margin-top:28px">
+              <div class="card"><div class="card-icon">📋</div><h4>Организаторы</h4><p style="font-size:.85rem;color:var(--muted);margin-top:8px">Логистика, координация, подготовка мероприятий</p></div>
+              <div class="card"><div class="card-icon">📷</div><h4>Контент-команда</h4><p style="font-size:.85rem;color:var(--muted);margin-top:8px">Фото, видео, тексты, соцсети</p></div>
+              <div class="card"><div class="card-icon">💌</div><h4>Амбассадоры</h4><p style="font-size:.85rem;color:var(--muted);margin-top:8px">Представляют WindRose в своих городах</p></div>
+            </div>
+            <div class="content-zone" style="margin-top:24px;min-height:100px">
+              <div class="content-zone-label">Анкета волонтёра</div>
+              <div class="content-zone-title">Форма для желающих помочь сообществу</div>
+            </div>
+            <button class="btn-primary" style="margin-top:20px">Стать волонтёром</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     СТРАНИЦА: ПОЕЗДКИ
+════════════════════════════════════════════ -->
+<div id="page-trips" class="page">
+
+  <div class="page-hero">
+    <div class="container">
+      <div class="section-label">Поездки</div>
+      <h1 style="font-size:clamp(2rem,5vw,3.5rem)">Маршруты</h1>
+      <p class="page-hero-sub">Где мы уже побывали и куда едем дальше.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+
+      <!-- ── КАРТА ── -->
+      <div class="section-label" style="margin-bottom:16px">01 — Карта</div>
+      <div class="map-placeholder" style="margin-bottom:48px">
+        <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 6C21.5 6 13 14.5 13 25C13 39.25 32 58 32 58C32 58 51 39.25 51 25C51 14.5 42.5 6 32 6Z" stroke="#2EC4B6" stroke-width="2" fill="rgba(46,196,182,.1)"/>
+          <circle cx="32" cy="25" r="6" stroke="#2EC4B6" stroke-width="2" fill="rgba(46,196,182,.2)"/>
+        </svg>
+        <div class="content-zone-title">Интерактивная карта маршрутов</div>
+        <div class="content-zone-hint">Яндекс Карты / 2GIS embed с отмеченными маршрутами</div>
+      </div>
+
+      <!-- ── БЫЛИ / ПЛАНИРУЕМ ── -->
+      <div class="two-col">
+        <div>
+          <div class="section-label">02 — Где были</div>
+          <h3 style="margin-bottom:24px">Пройденные маршруты</h3>
+          <div class="routes-grid" style="grid-template-columns:1fr">
+            <div class="route-card">
+              <span class="route-status status-done">Завершено</span>
+              <h4>Казань — Йошкар-Ола</h4>
+              <p style="font-size:.85rem;color:var(--muted);margin-top:6px">2024 · 12 участниц · 320 км</p>
+            </div>
+            <div class="route-card">
+              <span class="route-status status-done">Завершено</span>
+              <h4>Горный Алтай</h4>
+              <p style="font-size:.85rem;color:var(--muted);margin-top:6px">2023 · 8 участниц · 2800 км</p>
+            </div>
+            <div class="route-card">
+              <span class="route-status status-done">Завершено</span>
+              <h4>Казань — Уфа — Казань</h4>
+              <p style="font-size:.85rem;color:var(--muted);margin-top:6px">2023 · 15 участниц · 850 км</p>
+            </div>
+            <div class="content-zone" style="min-height:80px">
+              <div class="content-zone-label">Ещё маршруты</div>
+              <div class="content-zone-hint">Добавить больше поездок</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">03 — Куда планируем</div>
+          <h3 style="margin-bottom:24px">Следующие маршруты</h3>
+          <div class="routes-grid" style="grid-template-columns:1fr">
+            <div class="route-card">
+              <span class="route-status status-plan">Планируется</span>
+              <h4>Кавказ 2025</h4>
+              <p style="font-size:.85rem;color:var(--muted);margin-top:6px">Август 2025 · Набор открыт</p>
+              <button class="btn-ghost" style="margin-top:12px;font-size:.75rem;padding:8px 14px">Хочу поехать</button>
+            </div>
+            <div class="route-card">
+              <span class="route-status status-plan">Планируется</span>
+              <h4>Казань — Пермь — Екатеринбург</h4>
+              <p style="font-size:.85rem;color:var(--muted);margin-top:6px">Июль 2025 · Подготовка</p>
+            </div>
+            <div class="content-zone" style="min-height:80px">
+              <div class="content-zone-label">Следующие идеи</div>
+              <div class="content-zone-hint">Маршруты в разработке</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     СТРАНИЦА: МЕДИА
+════════════════════════════════════════════ -->
+<div id="page-media" class="page">
+
+  <div class="page-hero">
+    <div class="container">
+      <div class="section-label">Медиа</div>
+      <h1 style="font-size:clamp(2rem,5vw,3.5rem)">Контент</h1>
+      <p class="page-hero-sub">Видео, фото и репосты из наших соцсетей — жизнь сообщества в реальном времени.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+
+      <!-- ── ВИДЕО RUTUBE ── -->
+      <div style="margin-bottom:60px">
+        <div class="section-header">
+          <div>
+            <div class="section-label">01 — Видео</div>
+            <h3>RuTube</h3>
+          </div>
+          <a href="#" class="pill pill-accent">Все видео →</a>
+        </div>
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-thumb">
+              <div class="content-zone" style="position:absolute;inset:0;border:none;border-radius:0;min-height:unset">
+                <div class="cz-photo">🎬</div>
+                <div class="content-zone-hint">Превью видео</div>
+              </div>
+              <div class="play-btn" style="position:relative;z-index:1">▶</div>
+            </div>
+            <div class="video-info">
+              <div style="font-size:.75rem;color:var(--accent);margin-bottom:6px">RUTUBE · 2024</div>
+              <h4 style="font-size:.95rem">Название видео</h4>
+              <p style="font-size:.8rem;color:var(--muted);margin-top:4px">Хронометраж · Просмотры</p>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-thumb">
+              <div class="content-zone" style="position:absolute;inset:0;border:none;border-radius:0;min-height:unset">
+                <div class="cz-photo">🎬</div>
+                <div class="content-zone-hint">Превью видео</div>
+              </div>
+              <div class="play-btn" style="position:relative;z-index:1">▶</div>
+            </div>
+            <div class="video-info">
+              <div style="font-size:.75rem;color:var(--accent);margin-bottom:6px">RUTUBE · 2024</div>
+              <h4 style="font-size:.95rem">Название видео</h4>
+              <p style="font-size:.8rem;color:var(--muted);margin-top:4px">Хронометраж · Просмотры</p>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-thumb">
+              <div class="content-zone" style="position:absolute;inset:0;border:none;border-radius:0;min-height:unset">
+                <div class="cz-photo">🎬</div>
+                <div class="content-zone-hint">Превью видео</div>
+              </div>
+              <div class="play-btn" style="position:relative;z-index:1">▶</div>
+            </div>
+            <div class="video-info">
+              <div style="font-size:.75rem;color:var(--accent);margin-bottom:6px">RUTUBE · 2023</div>
+              <h4 style="font-size:.95rem">Название видео</h4>
+              <p style="font-size:.8rem;color:var(--muted);margin-top:4px">Хронометраж · Просмотры</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider" style="margin-bottom:60px"></div>
+
+      <!-- ── РЕПОСТЫ ── -->
+      <div>
+        <div class="section-header">
+          <div>
+            <div class="section-label">02 — Репосты из соцсетей</div>
+            <h3>Лента сообщества</h3>
+          </div>
+          <div style="display:flex;gap:8px">
+            <span class="pill">ВКонтакте</span>
+            <span class="pill">Telegram</span>
+          </div>
+        </div>
+        <div class="media-grid">
+          <div class="social-post">
+            <div class="post-image content-zone" style="height:200px;border-radius:0;border:none;border-bottom:1px solid var(--border);min-height:unset">
+              <div class="cz-photo">📸</div><div class="content-zone-hint">Фото поста</div>
+            </div>
+            <div class="post-body">
+              <div class="post-source">ВКонтакте</div>
+              <div class="post-text">Текст поста — открытие сезона, мероприятие, анонс...</div>
+              <div style="font-size:.75rem;color:var(--muted);margin-top:8px">Дата · Реакции</div>
+            </div>
+          </div>
+          <div class="social-post">
+            <div class="post-image content-zone" style="height:200px;border-radius:0;border:none;border-bottom:1px solid var(--border);min-height:unset">
+              <div class="cz-photo">📸</div><div class="content-zone-hint">Фото поста</div>
+            </div>
+            <div class="post-body">
+              <div class="post-source">Telegram</div>
+              <div class="post-text">Текст поста — анонс, фотоотчёт, новость...</div>
+              <div style="font-size:.75rem;color:var(--muted);margin-top:8px">Дата · Просмотры</div>
+            </div>
+          </div>
+          <div class="social-post">
+            <div class="post-image content-zone" style="height:200px;border-radius:0;border:none;border-bottom:1px solid var(--border);min-height:unset">
+              <div class="cz-photo">📸</div><div class="content-zone-hint">Фото поста</div>
+            </div>
+            <div class="post-body">
+              <div class="post-source">ВКонтакте</div>
+              <div class="post-text">Текст поста — итоги события, победительница конкурса...</div>
+              <div style="font-size:.75rem;color:var(--muted);margin-top:8px">Дата · Реакции</div>
+            </div>
+          </div>
+          <div class="social-post">
+            <div class="post-image content-zone" style="height:200px;border-radius:0;border:none;border-bottom:1px solid var(--border);min-height:unset">
+              <div class="cz-photo">📸</div><div class="content-zone-hint">Фото поста</div>
+            </div>
+            <div class="post-body">
+              <div class="post-source">Telegram</div>
+              <div class="post-text">Текст поста...</div>
+              <div style="font-size:.75rem;color:var(--muted);margin-top:8px">Дата · Просмотры</div>
+            </div>
+          </div>
+          <div class="social-post">
+            <div class="post-image content-zone" style="height:200px;border-radius:0;border:none;border-bottom:1px solid var(--border);min-height:unset">
+              <div class="cz-photo">📸</div><div class="content-zone-hint">Фото поста</div>
+            </div>
+            <div class="post-body">
+              <div class="post-source">ВКонтакте</div>
+              <div class="post-text">Текст поста...</div>
+              <div style="font-size:.75rem;color:var(--muted);margin-top:8px">Дата · Реакции</div>
+            </div>
+          </div>
+          <div class="social-post">
+            <div class="post-image content-zone" style="height:200px;border-radius:0;border:none;border-bottom:1px solid var(--border);min-height:unset">
+              <div class="cz-photo">📸</div><div class="content-zone-hint">Фото поста</div>
+            </div>
+            <div class="post-body">
+              <div class="post-source">Telegram</div>
+              <div class="post-text">Текст поста...</div>
+              <div style="font-size:.75rem;color:var(--muted);margin-top:8px">Дата · Просмотры</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     СТРАНИЦА: СОТРУДНИЧЕСТВО
+════════════════════════════════════════════ -->
+<div id="page-collab" class="page">
+
+  <div class="page-hero">
+    <div class="container">
+      <div class="section-label">Сотрудничество</div>
+      <h1 style="font-size:clamp(2rem,5vw,3.5rem)">Работаем вместе</h1>
+      <p class="page-hero-sub">WindRose MCC — живая аудитория мотоциклистов Казани. Предлагаем форматы, которые работают.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+
+      <!-- ── ЧЕМ МЫ ПОЛЕЗНЫ ── -->
+      <div class="section-label" style="margin-bottom:16px">01 — Чем мы полезны</div>
+      <div class="collab-hero" style="margin-bottom:48px">
+        <h2 style="margin-bottom:16px">Аудитория и охваты</h2>
+        <p style="color:var(--muted);max-width:560px;margin-bottom:32px">Реальные люди, реальные мотоциклы, реальный интерес — не накрученная база, а живое сообщество.</p>
+        <div class="stats-row" style="border-color:rgba(255,255,255,.08)">
+          <div class="stat-box"><div class="stat-num">300<span style="color:var(--accent)">+</span></div><div class="stat-label">Участниц</div></div>
+          <div class="stat-box"><div class="stat-num">50К<span style="color:var(--accent)">+</span></div><div class="stat-label">Охват соцсетей</div></div>
+          <div class="stat-box"><div class="stat-num">25–40</div><div class="stat-label">Возраст ядра</div></div>
+          <div class="stat-box"><div class="stat-num">2008</div><div class="stat-label">Год основания</div></div>
+        </div>
+        <div style="margin-top:32px">
+          <div class="content-zone" style="min-height:100px">
+            <div class="content-zone-label">Медиакит</div>
+            <div class="content-zone-title">Подробная статистика аудитории, охваты по площадкам</div>
+            <div class="content-zone-hint">PDF для партнёров</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ФОРМАТЫ ── -->
+      <div style="margin-bottom:48px">
+        <div class="section-label" style="margin-bottom:16px">02 — Форматы сотрудничества</div>
+        <div class="formats-grid">
+          <div class="format-card">
+            <div class="card-icon">🎪</div>
+            <h4>Участие в мероприятиях</h4>
+            <p style="font-size:.875rem;color:var(--muted);margin-top:10px">Брендинг на Мотодевичнике, Мотоликбезе, акциях. Прямой контакт с аудиторией.</p>
+            <div class="content-zone" style="margin-top:16px;min-height:60px">
+              <div class="content-zone-hint">Описание условий, цен, примеры</div>
+            </div>
+          </div>
+          <div class="format-card">
+            <div class="card-icon">📢</div>
+            <h4>Интеграции в контент</h4>
+            <p style="font-size:.875rem;color:var(--muted);margin-top:10px">Посты, сторис, видео с брендом в соцсетях сообщества.</p>
+            <div class="content-zone" style="margin-top:16px;min-height:60px">
+              <div class="content-zone-hint">Описание форматов, охватов, примеры</div>
+            </div>
+          </div>
+          <div class="format-card">
+            <div class="card-icon">📸</div>
+            <h4>Совместный контент</h4>
+            <p style="font-size:.875rem;color:var(--muted);margin-top:10px">Фотосъёмки, спецпроекты, календарь с брендом.</p>
+            <div class="content-zone" style="margin-top:16px;min-height:60px">
+              <div class="content-zone-hint">Описание проектов, условий</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider" style="margin-bottom:48px"></div>
+
+      <!-- ── ПРИЗЫ ── -->
+      <div style="margin-bottom:48px">
+        <div class="section-label" style="margin-bottom:16px">03 — Призы и интеграции</div>
+        <div class="two-col">
+          <div>
+            <h3 style="margin-bottom:16px">Что можем дарить</h3>
+            <div class="prizes-grid">
+              <div class="prize-item"><div class="prize-icon">🎁</div><h4>Призы партнёров</h4><p style="font-size:.8rem;color:var(--muted);margin-top:6px">Экипировка, аксессуары, сертификаты</p></div>
+              <div class="prize-item"><div class="prize-icon">📅</div><h4>Участие в календаре</h4><p style="font-size:.8rem;color:var(--muted);margin-top:6px">Фотосъёмка + место в фотокалендаре WR</p></div>
+              <div class="prize-item"><div class="prize-icon">🏅</div><h4>Мисс Мото</h4><p style="font-size:.8rem;color:var(--muted);margin-top:6px">Поддержка победительниц брендами</p></div>
+              <div class="prize-item"><div class="prize-icon">🛣️</div><h4>Поездки</h4><p style="font-size:.8rem;color:var(--muted);margin-top:6px">Участие в фирменных мотопробегах</p></div>
+            </div>
+          </div>
+          <div>
+            <h3 style="margin-bottom:16px">Как бренд интегрируется</h3>
+            <div class="content-zone" style="min-height:220px">
+              <div class="cz-photo">🤝</div>
+              <div class="content-zone-label">Кейсы партнёров</div>
+              <div class="content-zone-title">Примеры удачных интеграций</div>
+              <div class="content-zone-hint">Логотипы партнёров, результаты</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CTA ── -->
+      <div class="collab-cta">
+        <h2>Стать партнёром</h2>
+        <p>Расскажите о вашем бренде и задачах — найдём формат, который сработает</p>
+        <a href="mailto:info@windrose.ru" class="btn-dark">Связаться с нами →</a>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     СТРАНИЦА: СООБЩЕСТВО
+════════════════════════════════════════════ -->
+<div id="page-community" class="page">
+  <!-- Участницы -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">Наши люди</div>
+      <h2 class="section-title">Участницы</h2>
+      <p class="section-sub" style="margin-bottom:40px">Каждая — со своей историей, своим байком и своей дорогой.</p>
+      <div class="member-cards">
+        <div class="member-card">
+          <div class="member-avatar">🏍️</div>
+          <div class="member-info">
+            <div class="member-name">Анна К.</div>
+            <div class="member-role">Основательница</div>
+            <div class="member-city">📍 Казань</div>
+          </div>
+        </div>
+        <div class="member-card">
+          <div class="member-avatar">⚡</div>
+          <div class="member-info">
+            <div class="member-name">Мария Л.</div>
+            <div class="member-role">Участница, 5 лет</div>
+            <div class="member-city">📍 Москва</div>
+          </div>
+        </div>
+        <div class="member-card">
+          <div class="member-avatar">🌸</div>
+          <div class="member-info">
+            <div class="member-name">Юлия В.</div>
+            <div class="member-role">Мисс Мото 2023</div>
+            <div class="member-city">📍 Казань</div>
+          </div>
+        </div>
+        <div class="member-card">
+          <div class="member-avatar">🔥</div>
+          <div class="member-info">
+            <div class="member-name">Дарья Н.</div>
+            <div class="member-role">Волонтёр</div>
+            <div class="member-city">📍 Самара</div>
+          </div>
+        </div>
+        <div class="member-card">
+          <div class="member-avatar" style="font-size:2rem">300+</div>
+          <div class="member-info">
+            <div class="member-name">И ещё 296 участниц</div>
+            <div class="member-role">По всей России</div>
+            <div class="member-city">📍 12+ городов</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Ценности -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">Что нас объединяет</div>
+      <h2 class="section-title" style="margin-bottom:32px">Наши ценности</h2>
+      <div class="values-grid">
+        <div class="value-item">
+          <div class="value-num">01</div>
+          <div>
+            <h4>Свобода</h4>
+            <p style="font-size:.875rem;color:var(--muted);margin-top:4px">Право выбирать свой путь — на байке и в жизни.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">02</div>
+          <div>
+            <h4>Безопасность</h4>
+            <p style="font-size:.875rem;color:var(--muted);margin-top:4px">Ответственность на дороге — наш общий приоритет.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">03</div>
+          <div>
+            <h4>Поддержка</h4>
+            <p style="font-size:.875rem;color:var(--muted);margin-top:4px">Здесь нет чужих — только сестёр по духу.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">04</div>
+          <div>
+            <h4>Инклюзивность</h4>
+            <p style="font-size:.875rem;color:var(--muted);margin-top:4px">Любой опыт, любой байк, любой город — welcome.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">05</div>
+          <div>
+            <h4>Развитие</h4>
+            <p style="font-size:.875rem;color:var(--muted);margin-top:4px">Учимся, растём и вдохновляем друг друга.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">06</div>
+          <div>
+            <h4>Прозрачность</h4>
+            <p style="font-size:.875rem;color:var(--muted);margin-top:4px">Открытая организация с честными финансами.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Моточат -->
+  <section class="section">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="section-label">Казань</div>
+          <h2 class="section-title">Казанский женский моточат</h2>
+          <p style="color:var(--muted);margin-top:16px;margin-bottom:24px;font-size:.95rem">Главный чат для мотоциклисток Казани и Татарстана. Обсуждаем поездки, байки, делимся опытом и просто живём мотожизнью вместе.</p>
+          <div class="chat-block">
+            <div>
+              <div class="stat-num" style="font-size:2.5rem">150<span style="color:var(--accent)">+</span></div>
+              <div class="stat-label">участниц в чате</div>
+            </div>
+            <button class="btn-primary" style="font-size:.8rem">Вступить в чат →</button>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Стать частью</div>
+          <h3 style="margin-bottom:28px">Как вступить в WINDROSE</h3>
+          <div class="join-steps">
+            <div class="join-step">
+              <div class="step-num">1</div>
+              <div>
+                <h4>Заполни анкету</h4>
+                <p style="font-size:.875rem;color:var(--muted);margin-top:4px">Расскажи немного о себе, своём байке и почему хочешь к нам присоединиться.</p>
+              </div>
+            </div>
+            <div class="join-step">
+              <div class="step-num">2</div>
+              <div>
+                <h4>Познакомься с нами</h4>
+                <p style="font-size:.875rem;color:var(--muted);margin-top:4px">Мы добавим тебя в основной чат и познакомим с сообществом.</p>
+              </div>
+            </div>
+            <div class="join-step">
+              <div class="step-num">3</div>
+              <div>
+                <h4>Поехали!</h4>
+                <p style="font-size:.875rem;color:var(--muted);margin-top:4px">Участвуй в поездках, мероприятиях и проектах — всё открыто для тебя.</p>
+              </div>
+            </div>
+          </div>
+          <button class="btn-primary" style="margin-top:24px">Подать заявку</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     СТРАНИЦА: ПРОЕКТЫ
+════════════════════════════════════════════ -->
+<div id="page-projects" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="section-label">Что мы делаем</div>
+      <h2 class="section-title" style="margin-bottom:32px">Проекты</h2>
+
+      <!-- Project navigation tabs -->
+      <div class="projects-nav">
+        <button class="proj-tab active" onclick="showProject('attention')">Внимание мотоциклист</button>
+        <button class="proj-tab" onclick="showProject('likbez')">Мотоликбез</button>
+        <button class="proj-tab" onclick="showProject('devichnik')">Мотодевичник</button>
+        <button class="proj-tab" onclick="showProject('missmoto')">Мисс Мото</button>
+        <button class="proj-tab" onclick="showProject('calendars')">Календари</button>
+        <button class="proj-tab" onclick="showProject('volunteers')">Волонтёры</button>
+      </div>
+
+      <!-- Внимание мотоциклист -->
+      <div class="proj-content active" id="proj-attention">
+        <div class="proj-hero">
+          <div class="proj-hero-banner" style="background:linear-gradient(135deg,#081210,#0d1e1b)">
+            <div class="proj-hero-text">
+              <div class="proj-hero-label">Социальная акция</div>
+              <div class="proj-hero-title">Внимание, мотоциклист!</div>
+            </div>
+          </div>
+          <div class="proj-hero-body">
+            <p style="color:var(--muted);font-size:.95rem;max-width:640px">Ежегодная социальная акция, направленная на повышение внимания автомобилистов к мотоциклистам на дорогах. Мы выходим на улицы и напоминаем: мотоциклисты — равноправные участники дорожного движения.</p>
+            <div class="stats-row">
+              <div class="stat-box">
+                <div class="stat-num">50<span style="color:var(--accent)">К+</span></div>
+                <div class="stat-label">Охват аудитории</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">4</div>
+                <div class="stat-label">Года проведения</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">200<span style="color:var(--accent)">+</span></div>
+                <div class="stat-label">Участниц акции</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="photo-grid">
+          <div class="photo-placeholder">📸</div>
+          <div class="photo-placeholder">📸</div>
+          <div class="photo-placeholder">📸</div>
+          <div class="photo-placeholder">📸</div>
+          <div class="photo-placeholder">📸</div>
+          <div class="photo-placeholder">📸</div>
+        </div>
+      </div>
+
+      <!-- Мотоликбез -->
+      <div class="proj-content" id="proj-likbez">
+        <div class="proj-hero">
+          <div class="proj-hero-banner" style="background:linear-gradient(135deg,#081210,#0d1e1b)">
+            <div class="proj-hero-text">
+              <div class="proj-hero-label">Образовательный проект</div>
+              <div class="proj-hero-title">Мотоликбез</div>
+            </div>
+          </div>
+          <div class="proj-hero-body">
+            <p style="color:var(--muted);font-size:.95rem;max-width:640px">Образовательный формат для начинающих и опытных мотоциклисток. Разбираем технику безопасной езды, устройство мотоцикла, правила дорожного движения и психологию на дороге.</p>
+            <div style="margin-top:28px">
+              <h4 style="margin-bottom:16px">Как проходит:</h4>
+              <div class="cards-grid" style="grid-template-columns:repeat(3,1fr)">
+                <div class="card">
+                  <div class="card-icon">🎤</div>
+                  <h4>Лекции</h4>
+                  <p style="font-size:.85rem;color:var(--muted);margin-top:8px">Приглашённые эксперты — инструкторы, механики, медики</p>
+                </div>
+                <div class="card">
+                  <div class="card-icon">🏋️</div>
+                  <h4>Практика</h4>
+                  <p style="font-size:.85rem;color:var(--muted);margin-top:8px">Отработка навыков на площадке в безопасных условиях</p>
+                </div>
+                <div class="card">
+                  <div class="card-icon">💬</div>
+                  <h4>Q&A</h4>
+                  <p style="font-size:.85rem;color:var(--muted);margin-top:8px">Живые ответы на вопросы от опытных участниц</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Мотодевичник -->
+      <div class="proj-content" id="proj-devichnik">
+        <div class="proj-hero">
+          <div class="proj-hero-banner" style="background:linear-gradient(135deg,#200a20,#300f30)">
+            <div class="proj-hero-text">
+              <div class="proj-hero-label">Ежегодное мероприятие</div>
+              <div class="proj-hero-title">Мотодевичник</div>
+            </div>
+          </div>
+          <div class="proj-hero-body">
+            <p style="color:var(--muted);font-size:.95rem;max-width:640px">Главное событие нашего сообщества — ежегодная встреча, где мы отмечаем сезон, знакомимся, конкурсы, фотосессии и просто кайфуем вместе.</p>
+            <div class="year-tabs" style="margin-top:24px">
+              <div class="year-tab active">2024</div>
+              <div class="year-tab">2023</div>
+              <div class="year-tab">2022</div>
+              <div class="year-tab">2021</div>
+              <div class="year-tab">2020</div>
+            </div>
+            <div style="background:var(--surface2);border-radius:8px;padding:24px;margin-top:8px">
+              <h4 style="margin-bottom:8px">Мотодевичник 2024</h4>
+              <p style="font-size:.9rem;color:var(--muted)">Место проведения, участницы, программа, фотографии события. Добавь контент для каждого года.</p>
+              <div class="photo-grid" style="margin-top:16px">
+                <div class="photo-placeholder">📸</div>
+                <div class="photo-placeholder">📸</div>
+                <div class="photo-placeholder">📸</div>
+                <div class="photo-placeholder">📸</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Мисс Мото -->
+      <div class="proj-content" id="proj-missmoto">
+        <div class="proj-hero">
+          <div class="proj-hero-banner" style="background:linear-gradient(135deg,#081512,#0f2018)">
+            <div class="proj-hero-text">
+              <div class="proj-hero-label">Конкурс</div>
+              <div class="proj-hero-title">Мисс Мото</div>
+            </div>
+          </div>
+          <div class="proj-hero-body">
+            <p style="color:var(--muted);font-size:.95rem;max-width:640px">Конкурс, который отмечает ярких и вдохновляющих участниц нашего сообщества. Не красота — а характер, смелость и любовь к мотоциклу.</p>
+            <div style="margin-top:24px">
+              <h4 style="margin-bottom:16px">Победительницы:</h4>
+              <div class="cards-grid">
+                <div class="card" style="display:flex;gap:16px;align-items:center">
+                  <div style="font-size:2rem">🏆</div>
+                  <div>
+                    <div class="tag" style="margin-bottom:8px">2024</div>
+                    <div class="member-name" style="color:var(--white);font-weight:600">Имя победительницы</div>
+                    <div class="member-city" style="color:var(--accent);font-size:.8rem;margin-top:2px">г. Казань</div>
+                  </div>
+                </div>
+                <div class="card" style="display:flex;gap:16px;align-items:center">
+                  <div style="font-size:2rem">🥇</div>
+                  <div>
+                    <div class="tag" style="margin-bottom:8px">2023</div>
+                    <div class="member-name" style="color:var(--white);font-weight:600">Имя победительницы</div>
+                    <div class="member-city" style="color:var(--accent);font-size:.8rem;margin-top:2px">г. Москва</div>
+                  </div>
+                </div>
+                <div class="card" style="display:flex;gap:16px;align-items:center">
+                  <div style="font-size:2rem">🥇</div>
+                  <div>
+                    <div class="tag" style="margin-bottom:8px">2022</div>
+                    <div class="member-name" style="color:var(--white);font-weight:600">Имя победительницы</div>
+                    <div class="member-city" style="color:var(--accent);font-size:.8rem;margin-top:2px">г. Самара</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="stats-row">
+              <div class="stat-box">
+                <div class="stat-num">500<span style="color:var(--accent)">+</span></div>
+                <div class="stat-label">Голосов в 2024</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">30<span style="color:var(--accent)">+</span></div>
+                <div class="stat-label">Участниц конкурса</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Календари -->
+      <div class="proj-content" id="proj-calendars">
+        <div class="proj-hero">
+          <div class="proj-hero-banner" style="background:linear-gradient(135deg,#071210,#0d1e18)">
+            <div class="proj-hero-text">
+              <div class="proj-hero-label">Медиапродукт</div>
+              <div class="proj-hero-title">Календари WINDROSE</div>
+            </div>
+          </div>
+          <div class="proj-hero-body">
+            <p style="color:var(--muted);font-size:.95rem;max-width:640px">Ежегодный фотокалендарь с участницами нашего сообщества — настоящими мотоциклистками. Красивые, смелые, настоящие.</p>
+            <div class="year-tabs" style="margin-top:24px">
+              <div class="year-tab active">2025</div>
+              <div class="year-tab">2024</div>
+              <div class="year-tab">2023</div>
+              <div class="year-tab">2022</div>
+            </div>
+            <div style="background:var(--surface2);border-radius:8px;padding:24px;margin-top:8px">
+              <h4 style="margin-bottom:8px">Календарь 2025</h4>
+              <p style="font-size:.9rem;color:var(--muted);margin-bottom:16px">Съёмки, концепция, участницы. Добавь фото и описание каждого года.</p>
+              <div class="photo-grid">
+                <div class="photo-placeholder">📅</div>
+                <div class="photo-placeholder">📅</div>
+                <div class="photo-placeholder">📅</div>
+                <div class="photo-placeholder">📅</div>
+              </div>
+              <button class="btn-ghost" style="margin-top:20px;font-size:.8rem">Скачать презентацию ↓</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Волонтёры -->
+      <div class="proj-content" id="proj-volunteers">
+        <div class="proj-hero">
+          <div class="proj-hero-banner" style="background:linear-gradient(135deg,#071210,#0c1e1a)">
+            <div class="proj-hero-text">
+              <div class="proj-hero-label">Помощь сообществу</div>
+              <div class="proj-hero-title">Волонтёрство</div>
+            </div>
+          </div>
+          <div class="proj-hero-body">
+            <p style="color:var(--muted);font-size:.95rem;max-width:640px">Волонтёры WINDROSE — сердце нашей организации. Они помогают организовывать мероприятия, создавать контент, встречать новых участниц и делать сообщество живым.</p>
+            <div class="cards-grid" style="margin-top:28px">
+              <div class="card">
+                <div class="card-icon">📋</div>
+                <h4>Организаторы</h4>
+                <p style="font-size:.85rem;color:var(--muted);margin-top:8px">Помогают с логистикой мероприятий и координацией участников</p>
+              </div>
+              <div class="card">
+                <div class="card-icon">📷</div>
+                <h4>Контент-команда</h4>
+                <p style="font-size:.85rem;color:var(--muted);margin-top:8px">Фото, видео, тексты и соцсети сообщества</p>
+              </div>
+              <div class="card">
+                <div class="card-icon">💌</div>
+                <h4>Амбассадоры</h4>
+                <p style="font-size:.85rem;color:var(--muted);margin-top:8px">Представляют WINDROSE в своих городах</p>
+              </div>
+            </div>
+            <button class="btn-primary" style="margin-top:28px">Стать волонтёром</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     СТРАНИЦА: ПОЕЗДКИ
+════════════════════════════════════════════ -->
+<div id="page-trips" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="section-label">Наши маршруты</div>
+      <h2 class="section-title" style="margin-bottom:32px">Поездки</h2>
+
+      <!-- Карта -->
+      <div class="map-placeholder" style="margin-bottom:48px">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 6C21.5 6 13 14.5 13 25C13 39.25 32 58 32 58C32 58 51 39.25 51 25C51 14.5 42.5 6 32 6Z" stroke="#2EC4B6" stroke-width="2" fill="rgba(46,196,182,.1)"/>
+          <circle cx="32" cy="25" r="6" stroke="#2EC4B6" stroke-width="2" fill="rgba(46,196,182,.2)"/>
+        </svg>
+        <p style="font-size:.9rem">Здесь будет интерактивная карта маршрутов</p>
+        <p style="font-size:.8rem;color:var(--muted)">Можно использовать Яндекс Карты или Google Maps embed</p>
+      </div>
+
+      <!-- Были / Планируем -->
+      <div class="two-col">
+        <div>
+          <div class="section-label">Уже были</div>
+          <h3 style="margin-bottom:24px">Где мы побывали</h3>
+          <div class="routes-grid" style="grid-template-columns:1fr">
+            <div class="route-card">
+              <span class="route-status status-done">Завершено</span>
+              <h4>Казань — Йошкар-Ола</h4>
+              <p style="font-size:.85rem;color:var(--muted);margin-top:6px">Июль 2024 · 12 участниц · 320 км</p>
+            </div>
+            <div class="route-card">
+              <span class="route-status status-done">Завершено</span>
+              <h4>Горный Алтай</h4>
+              <p style="font-size:.85rem;color:var(--muted);margin-top:6px">Август 2023 · 8 участниц · 2800 км</p>
+            </div>
+            <div class="route-card">
+              <span class="route-status status-done">Завершено</span>
+              <h4>Казань — Уфа — Казань</h4>
+              <p style="font-size:.85rem;color:var(--muted);margin-top:6px">Июнь 2023 · 15 участниц · 850 км</p>
+            </div>
+            <div class="route-card">
+              <span class="route-status status-done">Завершено</span>
+              <h4>Казань — Нижний Новгород</h4>
+              <p style="font-size:.85rem;color:var(--muted);margin-top:6px">Май 2022 · 10 участниц · 560 км</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Впереди</div>
+          <h3 style="margin-bottom:24px">Куда едем</h3>
+          <div class="routes-grid" style="grid-template-columns:1fr">
+            <div class="route-card">
+              <span class="route-status status-plan">Планируется</span>
+              <h4>Кавказ 2025</h4>
+              <p style="font-size:.85rem;color:var(--muted);margin-top:6px">Август 2025 · Набор участниц открыт</p>
+              <button class="btn-ghost" style="margin-top:12px;font-size:.75rem;padding:8px 14px">Хочу поехать</button>
+            </div>
+            <div class="route-card">
+              <span class="route-status status-plan">Планируется</span>
+              <h4>Казань — Пермь — Екатеринбург</h4>
+              <p style="font-size:.85rem;color:var(--muted);margin-top:6px">Июль 2025 · Подготовка</p>
+            </div>
+            <div class="route-card">
+              <span class="route-status status-plan">Идея</span>
+              <h4>Балтика 2026</h4>
+              <p style="font-size:.85rem;color:var(--muted);margin-top:6px">Рассматриваем маршрут, ищем партнёров</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     СТРАНИЦА: МЕДИА
+════════════════════════════════════════════ -->
+<div id="page-media" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="section-label">Контент</div>
+      <h2 class="section-title" style="margin-bottom:40px">Медиа</h2>
+
+      <!-- Видео -->
+      <div style="margin-bottom:60px">
+        <h3 style="margin-bottom:24px">Видео <span style="font-size:.75rem;color:var(--muted);font-family:'Inter',sans-serif;font-weight:400;letter-spacing:.1em">· RUTUBE</span></h3>
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-thumb">
+              <div class="play-btn">▶</div>
+            </div>
+            <div class="video-info">
+              <div style="font-size:.75rem;color:var(--accent);margin-bottom:6px">RUTUBE · 2024</div>
+              <h4 style="font-size:.95rem">Мотодевичник 2024 — как это было</h4>
+              <p style="font-size:.8rem;color:var(--muted);margin-top:4px">15 мин · 12К просмотров</p>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-thumb">
+              <div class="play-btn">▶</div>
+            </div>
+            <div class="video-info">
+              <div style="font-size:.75rem;color:var(--accent);margin-bottom:6px">RUTUBE · 2024</div>
+              <h4 style="font-size:.95rem">Акция «Внимание мотоциклист» 2024</h4>
+              <p style="font-size:.8rem;color:var(--muted);margin-top:4px">8 мин · 8К просмотров</p>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-thumb">
+              <div class="play-btn">▶</div>
+            </div>
+            <div class="video-info">
+              <div style="font-size:.75rem;color:var(--accent);margin-bottom:6px">RUTUBE · 2023</div>
+              <h4 style="font-size:.95rem">Поездка на Алтай — полный фильм</h4>
+              <p style="font-size:.8rem;color:var(--muted);margin-top:4px">42 мин · 25К просмотров</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider" style="margin-bottom:60px"></div>
+
+      <!-- Соцсети -->
+      <div>
+        <h3 style="margin-bottom:8px">Репосты из соцсетей</h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:28px">Лучшие посты из ВКонтакте, Telegram и других площадок</p>
+        <div class="media-grid">
+          <div class="social-post">
+            <div class="post-image">📸</div>
+            <div class="post-body">
+              <div class="post-source">ВКонтакте</div>
+              <div class="post-text">Открыли новый сезон! Первый выезд прошёл в ярких красках — солнце, асфальт и улыбки участниц.</div>
+              <div style="font-size:.75rem;color:var(--muted);margin-top:8px">2 мая 2025 · 1.2К 👍</div>
+            </div>
+          </div>
+          <div class="social-post">
+            <div class="post-image">🏍️</div>
+            <div class="post-body">
+              <div class="post-source">Telegram</div>
+              <div class="post-text">Анонс! Мотодевичник 2025 — дата и место уже известны. Регистрация открыта для всех участниц.</div>
+              <div style="font-size:.75rem;color:var(--muted);margin-top:8px">15 апреля 2025 · 890 👁</div>
+            </div>
+          </div>
+          <div class="social-post">
+            <div class="post-image">🌸</div>
+            <div class="post-body">
+              <div class="post-source">ВКонтакте</div>
+              <div class="post-text">Итоги «Мисс Мото 2024» — голосование завершено, объявляем победительницу!</div>
+              <div style="font-size:.75rem;color:var(--muted);margin-top:8px">10 марта 2025 · 3.4К 👍</div>
+            </div>
+          </div>
+          <div class="social-post">
+            <div class="post-image">⚡</div>
+            <div class="post-body">
+              <div class="post-source">Telegram</div>
+              <div class="post-text">Мотоликбез прошёл на ура — разобрали технику безопасного торможения и правильную посадку.</div>
+              <div style="font-size:.75rem;color:var(--muted);margin-top:8px">5 апреля 2025 · 560 👁</div>
+            </div>
+          </div>
+          <div class="social-post">
+            <div class="post-image">🛣️</div>
+            <div class="post-body">
+              <div class="post-source">ВКонтакте</div>
+              <div class="post-text">Фотоотчёт с майского выезда Казань–Йошкар-Ола. 12 участниц, 320 км и бесконечные воспоминания!</div>
+              <div style="font-size:.75rem;color:var(--muted);margin-top:8px">18 мая 2025 · 2.1К 👍</div>
+            </div>
+          </div>
+          <div class="social-post">
+            <div class="post-image">🎯</div>
+            <div class="post-body">
+              <div class="post-source">Telegram</div>
+              <div class="post-text">Акция «Внимание мотоциклист» стартует 5 мая. Приглашаем всех!</div>
+              <div style="font-size:.75rem;color:var(--muted);margin-top:8px">28 апреля 2025 · 1.5К 👁</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     СТРАНИЦА: СОТРУДНИЧЕСТВО
+════════════════════════════════════════════ -->
+<div id="page-collab" class="page">
+  <section class="section">
+    <div class="container">
+
+      <!-- Hero -->
+      <div class="collab-hero">
+        <div class="section-label">Партнёрство</div>
+        <h2 style="margin-bottom:16px">Работаем вместе</h2>
+        <p style="color:var(--muted);max-width:560px;margin-bottom:32px">WINDROSE — это не просто сообщество, это живая аудитория активных женщин. Мы предлагаем честные интеграции, которые работают.</p>
+        <div class="stats-row" style="border-color:rgba(255,255,255,.08)">
+          <div class="stat-box">
+            <div class="stat-num">300<span style="color:var(--accent)">+</span></div>
+            <div class="stat-label">Участниц</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">50К<span style="color:var(--accent)">+</span></div>
+            <div class="stat-label">Охват соцсетей</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">25–40</div>
+            <div class="stat-label">Возраст ядра</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">100<span style="color:var(--accent)">%</span></div>
+            <div class="stat-label">Женская аудитория</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Чем полезны -->
+      <div style="margin-bottom:60px">
+        <div class="section-label">Аудитория</div>
+        <h3 style="margin-bottom:24px">Кто нас читает</h3>
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-icon">🏍️</div>
+            <h4>Мотоциклистки</h4>
+            <p style="font-size:.875rem;color:var(--muted);margin-top:8px">Активно покупают экипировку, аксессуары, записываются на обслуживание</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">💪</div>
+            <h4>Активный образ жизни</h4>
+            <p style="font-size:.875rem;color:var(--muted);margin-top:8px">Спорт, туризм, путешествия — наши участницы живут насыщенно</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">💳</div>
+            <h4>Платёжеспособные</h4>
+            <p style="font-size:.875rem;color:var(--muted);margin-top:8px">Средний возраст 28–38 лет, работающие, принимают решения о покупках</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider" style="margin-bottom:60px"></div>
+
+      <!-- Форматы -->
+      <div style="margin-bottom:60px">
+        <div class="section-label">Что предлагаем</div>
+        <h3 style="margin-bottom:24px">Форматы сотрудничества</h3>
+        <div class="formats-grid">
+          <div class="format-card">
+            <div class="card-icon">🎪</div>
+            <h4>Участие в мероприятиях</h4>
+            <p style="font-size:.875rem;color:var(--muted);margin-top:10px">Брендинг на Мотодевичнике, Мотоликбезе и других событиях. Прямой контакт с аудиторией.</p>
+          </div>
+          <div class="format-card">
+            <div class="card-icon">📢</div>
+            <h4>Интеграции в контент</h4>
+            <p style="font-size:.875rem;color:var(--muted);margin-top:10px">Обзоры, посты, сторис, видео с участием бренда в соцсетях сообщества.</p>
+          </div>
+          <div class="format-card">
+            <div class="card-icon">📸</div>
+            <h4>Совместный контент</h4>
+            <p style="font-size:.875rem;color:var(--muted);margin-top:10px">Совместные фотосъёмки, спецпроекты, календарь с брендом.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider" style="margin-bottom:60px"></div>
+
+      <!-- Призы -->
+      <div style="margin-bottom:60px">
+        <div class="section-label">Для конкурсов и активностей</div>
+        <h3 style="margin-bottom:24px">Что можем предложить победителям</h3>
+        <div class="prizes-grid">
+          <div class="prize-item">
+            <div class="prize-icon">🎁</div>
+            <h4>Призы партнёров</h4>
+            <p style="font-size:.8rem;color:var(--muted);margin-top:6px">Экипировка, аксессуары, сертификаты</p>
+          </div>
+          <div class="prize-item">
+            <div class="prize-icon">📅</div>
+            <h4>Участие в календаре</h4>
+            <p style="font-size:.8rem;color:var(--muted);margin-top:6px">Фотосъёмка и место в ежегодном календаре WR</p>
+          </div>
+          <div class="prize-item">
+            <div class="prize-icon">🏅</div>
+            <h4>Мисс Мото</h4>
+            <p style="font-size:.8rem;color:var(--muted);margin-top:6px">Поддержка победительниц от брендов-партнёров</p>
+          </div>
+          <div class="prize-item">
+            <div class="prize-icon">🛣️</div>
+            <h4>Поездки</h4>
+            <p style="font-size:.8rem;color:var(--muted);margin-top:6px">Участие в фирменных мотопробегах</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="collab-cta">
+        <h2>Готовы к сотрудничеству?</h2>
+        <p>Расскажите о вашем бренде и задачах — найдём формат, который сработает</p>
+        <a href="mailto:info@windrose.ru" class="btn-dark">Связаться с нами →</a>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" onclick="showPage('home')" style="margin-bottom:16px">
+          <div class="logo-icon">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="18" r="16" stroke="#2EC4B6" stroke-width="1.5"/>
+              <polygon points="18,4 20,16 18,20 16,16" fill="#2EC4B6"/>
+              <circle cx="18" cy="18" r="3" fill="#2EC4B6"/>
+            </svg>
+          </div>
+          <span class="logo-text">Windrose</span>
+        </div>
+        <p>Женское мотосообщество. АНО «WINDROSE» — объединяем, вдохновляем, едем вперёд.</p>
+        <div class="social-links">
+          <div class="social-link" title="ВКонтакте">В</div>
+          <div class="social-link" title="Telegram">✈</div>
+          <div class="social-link" title="YouTube / RuTube">▶</div>
+          <div class="social-link" title="Instagram">◻</div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('about'); return false;">О нас</a></li>
+          <li><a href="#" onclick="showPage('community'); return false;">Сообщество</a></li>
+          <li><a href="#" onclick="showPage('projects'); return false;">Проекты</a></li>
+          <li><a href="#" onclick="showPage('trips'); return false;">Поездки</a></li>
+          <li><a href="#" onclick="showPage('media'); return false;">Медиа</a></li>
+          <li><a href="#" onclick="showPage('collab'); return false;">Сотрудничество</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Проекты</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('projects'); showProject('attention'); return false;">Внимание мотоциклист</a></li>
+          <li><a href="#" onclick="showPage('projects'); showProject('likbez'); return false;">Мотоликбез</a></li>
+          <li><a href="#" onclick="showPage('projects'); showProject('devichnik'); return false;">Мотодевичник</a></li>
+          <li><a href="#" onclick="showPage('projects'); showProject('missmoto'); return false;">Мисс Мото</a></li>
+          <li><a href="#" onclick="showPage('projects'); showProject('calendars'); return false;">Календари</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Поддержать</h4>
+        <div class="donate-block">
+          <h4>Донаты</h4>
+          <p>Деньги идут на мероприятия, контент и развитие сообщества. Всё прозрачно.</p>
+          <button class="btn-primary">Поддержать ❤</button>
+        </div>
+        <a href="#" class="download-logo" style="margin-top:16px;display:inline-flex">
+          ↓ Скачать лого
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 АНО «WINDROSE». Все права защищены.</p>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <a href="#">Политика конфиденциальности</a>
+        <a href="#">Реквизиты</a>
+        <a href="mailto:info@windrose.ru">info@windrose.ru</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+// ─── NAVIGATION ───
+function showPage(pageId) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // Show target
+  const target = document.getElementById('page-' + pageId);
+  if (target) target.classList.add('active');
+  // Update nav active state
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  const navLink = document.getElementById('nav-' + pageId);
+  if (navLink) navLink.classList.add('active');
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── PROJECT TABS ───
+function showProject(projId) {
+  // Hide all proj-contents
+  document.querySelectorAll('.proj-content').forEach(p => p.classList.remove('active'));
+  // Deactivate all tabs
+  document.querySelectorAll('.proj-tab').forEach(t => t.classList.remove('active'));
+  // Show target project
+  const target = document.getElementById('proj-' + projId);
+  if (target) target.classList.add('active');
+  // Activate clicked tab
+  event.target.classList.add('active');
+}
+
+// ─── MOBILE MENU ───
+function toggleMenu() {
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('mobileMenu');
+  burger.classList.toggle('open');
+  menu.classList.toggle('open');
+}
+
+// ─── YEAR TABS ───
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('year-tab')) {
+    const siblings = e.target.parentElement.querySelectorAll('.year-tab');
+    siblings.forEach(t => t.classList.remove('active'));
+    e.target.classList.add('active');
+  }
+});
+
+// Close mobile menu on outside click
+document.addEventListener('click', function(e) {
+  const menu = document.getElementById('mobileMenu');
+  const burger = document.getElementById('burger');
+  if (menu.classList.contains('open') && !menu.contains(e.target) && !burger.contains(e.target)) {
+    menu.classList.remove('open');
+    burger.classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
